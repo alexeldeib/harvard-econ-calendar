@@ -1,0 +1,28 @@
+# Output files
+# harvard_econ_weekly_digest.txt
+# harvard_econ_weekly_digest.json
+# harvard_econ_weekly_digest.html
+# *.txt
+# *.json
+# *.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# uv
+.venv/
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+.claude

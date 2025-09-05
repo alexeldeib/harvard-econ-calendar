@@ -1,0 +1,16 @@
+[project]
+name = "harvard-econ-scraper"
+version = "1.0.0"
+description = "Harvard Economics Weekly Event Scraper"
+requires-python = ">=3.9"
+dependencies = [
+    "selenium>=4.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+include = ["*.py"]
