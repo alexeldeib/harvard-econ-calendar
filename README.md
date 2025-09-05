@@ -4,13 +4,17 @@ Automatically gets upcoming economics events from Harvard and creates a weekly d
 
 ## How to Use
 
-### Mac Users
-Double-click `run.command` 
+### Quick Run (Next Monday-Friday)
+**Mac:** Double-click `run.command`  
+**Windows/Linux:** Run `bash run.command`
 
-### Windows/Linux Users  
-Open terminal in this folder and run:
-```
-bash run.command
+### Custom Date Range
+```bash
+# Specific date range
+uv run python harvard_scraper_selenium.py 2025-09-08 2025-09-12
+
+# Just one day
+uv run python harvard_scraper_selenium.py 2025-09-08 2025-09-08
 ```
 
 ## What It Does
@@ -20,7 +24,7 @@ Creates three files:
 - **harvard_econ_weekly_digest.txt** - Text version for emails  
 - **harvard_econ_weekly_digest.json** - Data file
 
-## Weekly Email Setup (untested, courtest of AI)
+## Weekly Email Setup (untested, courtesy of AI)
 
 Add to your calendar as a weekly reminder to run the scraper, or set up automatic email:
 

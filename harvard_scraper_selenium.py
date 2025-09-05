@@ -7,6 +7,7 @@ import time
 import re
 from datetime import datetime, timedelta
 from typing import List, Dict, Optional
+import sys
 from dataclasses import dataclass
 import json
 
@@ -14,6 +15,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 
@@ -53,9 +55,32 @@ class HarvardEconScraper:
     
     BASE_URL = "https://www.economics.harvard.edu/calendar"
     
-    def __init__(self, weeks_ahead: int = 1, headless: bool = True):
-        """Initialize scraper with Selenium."""
-        self.weeks_ahead = weeks_ahead
+    def __init__(self, start_date: Optional[datetime] = None, end_date: Optional[datetime] = None, headless: bool = True):
+        """Initialize scraper with Selenium.
+        
+        Args:
+            start_date: Start date for events (defaults to next Monday)
+            end_date: End date for events (defaults to next Friday)
+            headless: Run browser in headless mode
+        """
+        # Default to next Monday-Friday if not specified
+        if start_date is None:
+            today = datetime.now()
+            # Find next Monday (0 = Monday in weekday())
+            days_ahead = (7 - today.weekday()) % 7
+            if days_ahead == 0:  # Today is Monday, use next Monday
+                days_ahead = 7
+            self.start_date = today + timedelta(days=days_ahead)
+            self.start_date = self.start_date.replace(hour=0, minute=0, second=0, microsecond=0)
+        else:
+            self.start_date = start_date
+            
+        if end_date is None:
+            # Default to Friday of the same week as start_date
+            self.end_date = self.start_date + timedelta(days=4)
+        else:
+            self.end_date = end_date
+            
         self.events: List[Event] = []
         self.headless = headless
         
@@ -90,55 +115,117 @@ class HarvardEconScraper:
         return driver
     
     def scrape_events(self):
-        """Scrape events from the calendar page."""
+        """Scrape events from all calendar pages."""
         driver = self.setup_driver()
         
         try:
-            print(f"Loading {self.BASE_URL}...")
-            driver.get(self.BASE_URL)
+            current_page = 0
+            max_pages = 10  # Safety limit
             
-            # Wait for page to load
-            wait = WebDriverWait(driver, 20)
-            wait.until(EC.presence_of_element_located((By.TAG_NAME, "body")))
-            
-            # Additional wait for dynamic content
-            time.sleep(3)
-            
-            # Get page text
-            page_text = driver.find_element(By.TAG_NAME, "body").text
-            
-            # Check if we got blocked
-            if "Access Denied" in page_text:
-                print("⚠️  Access Denied - trying with different approach")
-                return []
-            
-            print("✅ Successfully loaded calendar page")
-            
-            # Parse events from text
-            self.parse_events_from_text(page_text)
-            
-            # Try to get event URLs by finding links
-            try:
-                links = driver.find_elements(By.CSS_SELECTOR, 'a[href*="/event/"]')
-                event_urls = {}
-                for link in links:
+            while current_page < max_pages:
+                # Construct URL for current page
+                if current_page == 0:
+                    url = self.BASE_URL
+                else:
+                    url = f"{self.BASE_URL}?page={current_page}"
+                
+                print(f"Loading page {current_page + 1}: {url}...")
+                driver.get(url)
+                
+                # Wait for page to load
+                wait = WebDriverWait(driver, 20)
+                wait.until(EC.presence_of_element_located((By.TAG_NAME, "body")))
+                
+                # Additional wait for dynamic content
+                time.sleep(2)
+                
+                # Get page text
+                page_text = driver.find_element(By.TAG_NAME, "body").text
+                
+                # Check if we got blocked
+                if "Access Denied" in page_text:
+                    print("⚠️  Access Denied")
+                    break
+                
+                # Parse events from this page
+                page_events_count = len(self.events)
+                self.parse_events_from_text(page_text)
+                new_events = len(self.events) - page_events_count
+                
+                if new_events == 0 and current_page > 2:
+                    print(f"  No more events found after page {current_page}. Stopping.")
+                    break
+                elif new_events == 0:
+                    print(f"  No events on page {current_page + 1}, checking next page...")
+                else:
+                    print(f"  Found {new_events} events on this page")
+                
+                # Try to get event URLs
+                try:
+                    links = driver.find_elements(By.CSS_SELECTOR, 'a[href*="/event/"]')
+                    event_urls = {}
+                    for link in links:
+                        try:
+                            href = link.get_attribute('href')
+                            text = link.text.strip()
+                            if text and href:
+                                event_urls[text] = href
+                        except:
+                            pass
+                    
+                    # Match URLs to events
+                    for event in self.events:
+                        if not event.url and event.title in event_urls:
+                            event.url = event_urls[event.title]
+                except:
+                    pass
+                
+                # Always try the next page up to page 5
+                if current_page < 5:
+                    current_page += 1
+                else:
+                    # After page 5, check if there's actually a next page
                     try:
-                        href = link.get_attribute('href')
-                        text = link.text.strip()
-                        if text and href:
-                            event_urls[text] = href
+                        # Look for pagination links
+                        next_link = driver.find_element(By.CSS_SELECTOR, 'a[rel="next"], .pager-next a, a[title*="next"]')
+                        if next_link and next_link.is_enabled():
+                            current_page += 1
+                        else:
+                            print("No more pages available")
+                            break
                     except:
-                        pass
-                
-                # Match URLs to events
-                for event in self.events:
-                    if event.title in event_urls:
-                        event.url = event_urls[event.title]
-                
-                print(f"Found URLs for {len([e for e in self.events if e.url])} events")
-                
-            except Exception as e:
-                print(f"Could not extract URLs: {e}")
+                        # Try checking for page number links
+                        try:
+                            page_links = driver.find_elements(By.CSS_SELECTOR, '.pager a, .pagination a')
+                            has_next = False
+                            for link in page_links:
+                                link_text = link.text.strip()
+                                if link_text.isdigit() and int(link_text) == current_page + 2:
+                                    has_next = True
+                                    break
+                            
+                            if has_next:
+                                current_page += 1
+                            else:
+                                print("Reached last page")
+                                break
+                        except:
+                            print("No more pages found")
+                            break
+            
+            print(f"\n✅ Scraped {current_page + 1} page(s)")
+            print(f"Total events found: {len(self.events)}")
+            
+            # Remove duplicates based on title and date
+            unique_events = []
+            seen = set()
+            for event in self.events:
+                key = (event.title, event.date, event.time)
+                if key not in seen:
+                    seen.add(key)
+                    unique_events.append(event)
+            self.events = unique_events
+            print(f"Unique events: {len(self.events)}")
             
         finally:
             driver.quit()
@@ -196,7 +283,10 @@ class HarvardEconScraper:
             # The last line before "event" is usually description
             description_idx = -1
             if prev_lines[description_idx]:
-                event_data['description'] = prev_lines[description_idx]
+                desc = prev_lines[description_idx]
+                # Clean up "Directions to" text
+                desc = re.sub(r'Directions to .*$', '', desc).strip()
+                event_data['description'] = desc
             
             # Format (In Person/Hybrid/Online)
             format_idx = -2
@@ -264,10 +354,7 @@ class HarvardEconScraper:
             return None
     
     def filter_upcoming_events(self) -> List[Event]:
-        """Filter events for the upcoming week(s)."""
-        today = datetime.now()
-        end_date = today + timedelta(weeks=self.weeks_ahead)
-        
+        """Filter events for the specified date range."""
         filtered = []
         for event in self.events:
             if not event.date:
@@ -278,11 +365,11 @@ class HarvardEconScraper:
                 date_str = event.date.replace('.', '')
                 event_date = datetime.strptime(date_str, '%b %d, %Y')
                 
-                if today <= event_date <= end_date:
+                if self.start_date.date() <= event_date.date() <= self.end_date.date():
                     filtered.append(event)
             except Exception:
-                # Include if we can't parse date
-                filtered.append(event)
+                # Skip if we can't parse date
+                pass
         
         return filtered
     
@@ -310,21 +397,52 @@ class HarvardEconScraper:
                 events_by_date[date] = []
             events_by_date[date].append(event)
         
+        # Sort dates chronologically
+        sorted_dates = []
+        date_objects = {}
+        for date_str in events_by_date.keys():
+            if date_str == "Date TBD":
+                continue
+            try:
+                # Parse date for sorting
+                clean_date = date_str.replace('.', '')
+                date_obj = datetime.strptime(clean_date, '%b %d, %Y')
+                date_objects[date_str] = date_obj
+                sorted_dates.append(date_str)
+            except:
+                pass
+        
+        # Sort by actual date
+        sorted_dates.sort(key=lambda d: date_objects.get(d, datetime.max))
+        
+        # Add Date TBD at the end if it exists
+        if "Date TBD" in events_by_date:
+            sorted_dates.append("Date TBD")
+        
         # Create digest
         lines = []
         lines.append("\n" + "="*70)
         lines.append("HARVARD ECONOMICS DEPARTMENT - WEEKLY EVENTS DIGEST")
         lines.append("="*70)
         lines.append(f"Generated: {datetime.now().strftime('%B %d, %Y at %I:%M %p')}")
-        lines.append(f"Period: Next {self.weeks_ahead} week(s)")
+        lines.append(f"Period: {self.start_date.strftime('%b %d')} - {self.end_date.strftime('%b %d, %Y')}")
         lines.append(f"Total Events: {len(unique)}")
         lines.append("="*70)
         
         if not unique:
             lines.append("\nNo upcoming events found for this period.")
         else:
-            for date, events in events_by_date.items():
-                lines.append(f"\n📅 {date}")
+            for date in sorted_dates:
+                events = events_by_date[date]
+                # Add day of week
+                day_of_week = ""
+                try:
+                    date_str = date.replace('.', '')
+                    date_obj = datetime.strptime(date_str, '%b %d, %Y')
+                    day_of_week = date_obj.strftime('%A')
+                    lines.append(f"\n📅 {day_of_week}, {date}")
+                except:
+                    lines.append(f"\n📅 {date}")
                 lines.append("-" * 60)
                 for event in events:
                     lines.append(f"\n• {event.time} - {event.title}")
@@ -333,7 +451,10 @@ class HarvardEconScraper:
                     if event.format:
                         lines.append(f"  Format: {event.format}")
                     if event.description:
-                        lines.append(f"  {event.description}")
+                        # Clean up Directions text in output
+                        desc = re.sub(r'Directions to .*$', '', event.description).strip()
+                        if desc:
+                            lines.append(f"  {desc}")
                     if event.url:
                         lines.append(f"  Link: {event.url}")
         
@@ -366,6 +487,28 @@ class HarvardEconScraper:
             if date not in events_by_date:
                 events_by_date[date] = []
             events_by_date[date].append(event)
+        
+        # Sort dates chronologically
+        sorted_dates = []
+        date_objects = {}
+        for date_str in events_by_date.keys():
+            if date_str == "Date TBD":
+                continue
+            try:
+                # Parse date for sorting
+                clean_date = date_str.replace('.', '')
+                date_obj = datetime.strptime(clean_date, '%b %d, %Y')
+                date_objects[date_str] = date_obj
+                sorted_dates.append(date_str)
+            except:
+                pass
+        
+        # Sort by actual date
+        sorted_dates.sort(key=lambda d: date_objects.get(d, datetime.max))
+        
+        # Add Date TBD at the end if it exists
+        if "Date TBD" in events_by_date:
+            sorted_dates.append("Date TBD")
         
         html = '''<!DOCTYPE html>
 <html>
@@ -487,7 +630,7 @@ class HarvardEconScraper:
         <h1>Harvard Economics Weekly Events</h1>
         <div class="meta">
             Generated: ''' + datetime.now().strftime('%B %d, %Y at %I:%M %p') + '''<br>
-            Period: Next ''' + str(self.weeks_ahead) + ''' week(s) | Total Events: ''' + str(len(unique)) + '''
+            Period: ''' + self.start_date.strftime('%b %d') + ' - ' + self.end_date.strftime('%b %d, %Y') + ''' | Total Events: ''' + str(len(unique)) + '''
         </div>
     </div>
 '''
@@ -495,9 +638,20 @@ class HarvardEconScraper:
         if not unique:
             html += '    <div class="no-events">No upcoming events found for this period.</div>\n'
         else:
-            for date, events in events_by_date.items():
+            for date in sorted_dates:
+                events = events_by_date[date]
+                # Add day of week
+                day_of_week = ""
+                try:
+                    date_str = date.replace('.', '')
+                    date_obj = datetime.strptime(date_str, '%b %d, %Y')
+                    day_of_week = date_obj.strftime('%A')
+                    date_display = f"{day_of_week}, {date}"
+                except:
+                    date_display = date
+                    
                 html += f'''    <div class="day-section">
-        <div class="day-header">📅 {date}</div>
+        <div class="day-header">📅 {date_display}</div>
 '''
                 for event in events:
                     html += f'''        <div class="event">
@@ -518,7 +672,10 @@ class HarvardEconScraper:
                     if event.location:
                         html += f'                <div class="location">📍 {event.location}</div>\n'
                     if event.description:
-                        html += f'                <div class="description">{event.description}</div>\n'
+                        # Clean up Directions text in HTML
+                        desc = re.sub(r'Directions to .*$', '', event.description).strip()
+                        if desc:
+                            html += f'                <div class="description">{desc}</div>\n'
                     html += '''            </div>
         </div>
 '''
@@ -574,11 +731,27 @@ def main():
     print("Harvard Economics Calendar Scraper (Selenium)")
     print("="*60)
     
-    scraper = HarvardEconScraper(weeks_ahead=1, headless=True)
+    # Parse command line arguments for dates if provided
+    start_date = None
+    end_date = None
+    
+    if len(sys.argv) > 1:
+        try:
+            start_date = datetime.strptime(sys.argv[1], '%Y-%m-%d')
+            if len(sys.argv) > 2:
+                end_date = datetime.strptime(sys.argv[2], '%Y-%m-%d')
+        except ValueError:
+            print("Usage: python harvard_scraper_selenium.py [start_date] [end_date]")
+            print("Date format: YYYY-MM-DD")
+            print("If no dates provided, defaults to next Monday-Friday")
+            return
+    
+    scraper = HarvardEconScraper(start_date=start_date, end_date=end_date, headless=True)
     scraper.scrape_events()
     
-    print(f"\nTotal events scraped: {len(scraper.events)}")
-    print(f"Upcoming events: {len(scraper.filter_upcoming_events())}")
+    filtered = scraper.filter_upcoming_events()
+    print(f"\nEvents in date range: {len(filtered)} (out of {len(scraper.events)} total)")
+    print(f"Date range: {scraper.start_date.strftime('%b %d')} - {scraper.end_date.strftime('%b %d, %Y')}")
     
     scraper.save_results()
     

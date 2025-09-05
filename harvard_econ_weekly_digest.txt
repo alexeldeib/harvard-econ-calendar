@@ -2,33 +2,18 @@
 ======================================================================
 HARVARD ECONOMICS DEPARTMENT - WEEKLY EVENTS DIGEST
 ======================================================================
-Generated: September 04, 2025 at 10:49 PM
-Period: Next 1 week(s)
-Total Events: 9
+Generated: September 04, 2025 at 11:04 PM
+Period: Sep 08 - Sep 19, 2025
+Total Events: 32
 ======================================================================
 
-📅 Sep. 5, 2025
-------------------------------------------------------------
-
-• 12:00PM - 1:00PM - ECON 3016 Graduate Student Workshop in Environmental Economics
-  Location: HKS, BL04 Conference Room
-  Format: In Person
-  Faculty Panel Canvas Website Contact: Eliza Rakaseder
-  Link: https://www.economics.harvard.edu/event/econ-3016-graduate-student-workshop-environmental-economics-37
-
-• 12:00PM - 1:15PM - ECON 3011: Graduate Student Workshop in Financial Economics
-  Location: HBS, Baker Library 102 | Zoom
-  Format: Hybrid
-  June Ma (Harvard University)
-  Link: https://www.economics.harvard.edu/event/econ-3011-graduate-student-workshop-financial-economics
-
-📅 Sep. 8, 2025
+📅 Monday, Sep. 8, 2025
 ------------------------------------------------------------
 
 • 12:45PM - 2:15PM - Seminar in Law, Economics, & Organization
   Location: HLS, Hauser 105
   Format: In Person
-  Jesse Shapiro (Harvard Economics) " Pitfalls of Demographic Forecasts of US Elections" Seminar Website Contact: Ursula Ferraro uferraro@fas.harvard.edu Directions to Hauser 105
+  Jesse Shapiro (Harvard Economics) " Pitfalls of Demographic Forecasts of US Elections" Seminar Website Contact: Ursula Ferraro uferraro@fas.harvard.edu
   Link: https://www.economics.harvard.edu/event/seminar-law-economics-organization-44
 
 • 1:30PM - 2:30PM - ECON 3003 Graduate Student Workshop in Econometrics
@@ -39,32 +24,190 @@ Total Events: 9
 • 3:00PM - 4:15PM - Seminar in Economic Development
   Location: Harvard Hall 202
   Format: In Person
-  Kartik Srivastava (Harvard University) "Familiar strangers: Evidence from referral-based hiring experiments in India” This seminar meets jointly with MIT Seminar Website Contact: Olivia Kim oskim@fas.harvard.edu Directions to Harvard Hall
+  Kartik Srivastava (Harvard University) "Familiar strangers: Evidence from referral-based hiring experiments in India” This seminar meets jointly with MIT Seminar Website Contact: Olivia Kim oskim@fas.harvard.edu
   Link: https://www.economics.harvard.edu/event/seminar-economic-development-108
 
 • 4:30PM - 5:45PM - Seminar in Industrial Organization
   Location: Hansen Mason Room, Littauer 301
   Format: In Person
-  Andrei Shleifer (Harvard) " Ads as Cues" (with Pedro Bordalo, Giovanni Burro, Nicola Gennaioli, and Gad Nacamulli) Seminar Website Contact: Ann Richards Directions to Littauer
+  Andrei Shleifer (Harvard) " Ads as Cues" (with Pedro Bordalo, Giovanni Burro, Nicola Gennaioli, and Gad Nacamulli) Seminar Website Contact: Ann Richards
   Link: https://www.economics.harvard.edu/event/seminar-industrial-organization-105
 
-📅 Sep. 9, 2025
+📅 Tuesday, Sep. 9, 2025
 ------------------------------------------------------------
 
 • 12:00PM - 1:15PM - ECON 3005: Workshop in Economic Development
   Format: In Person
-  Konstantin Poengsen (Harvard University) Emily Silcock (Harvard University) Workshop Website Contact: Olivia Kim oskim@fas.harvard.edu Directions to Littauer
+  Konstantin Poengsen (Harvard University) Emily Silcock (Harvard University) Workshop Website Contact: Olivia Kim oskim@fas.harvard.edu
   Link: https://www.economics.harvard.edu/event/econ-3005-workshop-economic-development-0
 
 • 1:30PM - 2:45PM - Michael Chae Seminar on Macroeconomic Policy
   Format: In Person
-  Oleg Itskhoki (Harvard University) “Trade War and International Financial Adjustment” Seminar Website Contact: Jamina Coleman jaminacoleman@fas.harvard.edu Directions to Littauer Center
+  Oleg Itskhoki (Harvard University) “Trade War and International Financial Adjustment” Seminar Website Contact: Jamina Coleman jaminacoleman@fas.harvard.edu
   Link: https://www.economics.harvard.edu/event/michael-chae-seminar-macroeconomic-policy-7
 
 • 1:30PM - 2:45PM - ECON 3012: Graduate Student Workshop in Labor Economics and Public Economics
   Format: In Person
-  Anna Esenther (Harvard University) "Labor Market Impacts of Menopause in Denmark" Workshop Website Contact: Emily Dietzel / edietzel@fas.harvard.edu Directions to Littauer Center
+  Anna Esenther (Harvard University) "Labor Market Impacts of Menopause in Denmark" Workshop Website Contact: Emily Dietzel / edietzel@fas.harvard.edu
   Link: https://www.economics.harvard.edu/event/econ-3012-graduate-student-workshop-labor-economics-and-public-economics-33
+
+📅 Wednesday, Sep. 10, 2025
+------------------------------------------------------------
+
+• 12:00PM - 1:15PM - ECON 3008: Graduate Student Workshop in International Economics
+  Format: In Person
+  Tilman Graff (Harvard University) "Capital Repair and Economic Growth: Evidence from Uganda"
+  Link: https://www.economics.harvard.edu/event/econ-3008-graduate-student-workshop-international-economics-12
+
+• 12:00PM - 1:15PM - ECON 3013: Graduate Student Workshop in Contracts and Organizations
+  Format: In Person
+  Bnaya Dreyfuss (Harvard University) "Equilibrium Neglect and Political Feasibility" Workshop Website Contact: Ursula Ferraro uferraro@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/econ-3013-graduate-student-workshop-contracts-and-organizations-45
+
+• 3:00PM - 4:15PM - ECON 3009 Graduate Student Workshop in Industrial Organization
+  Format: In Person
+  Shotaro Beppu (Harvard) " Spatial Design of Childcare: Where and How to Allocate Public Facilities" Workshop website Contact: Ann Richards
+  Link: https://www.economics.harvard.edu/event/econ-3009-graduate-student-workshop-industrial-organization-21
+
+• 4:30PM - 5:45PM - Seminar in Labor Economics and Public Economics
+  Format: In Person
+  Zoe Cullen (Harvard University) and Shengwu Li (Harvard University) "Labor as Capital: AI and the Ownership of Expertise" (with Danielle Li) Seminar Website Contact: Emily Dietzel edietzel@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/seminar-labor-economics-and-public-economics-34
+
+📅 Thursday, Sep. 11, 2025
+------------------------------------------------------------
+
+• 4:00PM - 5:00PM - Seminar in Econometrics
+  Format: In Person
+  Abhishek Ananth (Emory University) "Optimal Treatment Assignment Rules on Networked Populations"
+  Link: https://www.economics.harvard.edu/event/seminar-econometrics-122
+
+• 4:00PM - 5:20PM - Seminar in Economic Theory
+  Format: In Person
+  Tomasz Strzalecki (Harvard University) Axioms and Anomalies for EU (with Cheaheon Lim)
+  Link: https://www.economics.harvard.edu/event/seminar-economic-theory-129
+
+• 4:30PM - 5:45PM - Alberto Alesina Seminar on Political Economy
+  Location: Room K354, 1737 Cambridge Street, CGIS Knafel Building, Cambridge, MA 02138
+  Format: In Person
+  Aakash Rao (Harvard University) "What Drives Political Attention?" (with Shakked Noy, MIT) Seminar Website Contact: Eliza Rakaseder
+  Link: https://www.economics.harvard.edu/event/alberto-alesina-seminar-political-economy-86
+
+📅 Friday, Sep. 12, 2025
+------------------------------------------------------------
+
+• 10:30AM - 11:45AM - ECON 3002: Graduate Student Workshop in Theory
+  Location: Littauer 301, Hansen-Mason Room
+  Format: In Person
+  Daniel Kornbluth (Harvard University) "On (Constrained) Efficiency of Strategy-Proof Random Assignment"
+  Link: https://www.economics.harvard.edu/event/econ-3002-graduate-student-workshop-theory-42
+
+• 12:00PM - 1:00PM - ECON 3016 Graduate Student Workshop in Environmental Economics
+  Location: HKS, BL04 Conference Room
+  Format: In Person
+  Coly Elhai (Harvard University) "TBD" Canvas Website Contact: Eliza Rakaseder
+  Link: https://www.economics.harvard.edu/event/econ-3016-graduate-student-workshop-environmental-economics-38
+
+• 12:00PM - 2:45PM - Seminar in Economic History
+  Format: In Person
+  Danielle Graves Williamson (Boston University) "Segregation Academies: The Effect of “Whites Only” Private Education" Avi Moorthy (Harvard University) "The Defender on the Move: Black Newspapers and the Great Migration" Seminar Website Contact: Emily...
+  Link: https://www.economics.harvard.edu/event/seminar-economic-history-125
+
+📅 Monday, Sep. 15, 2025
+------------------------------------------------------------
+
+• 12:45PM - 2:15PM - Seminar in Law, Economics, & Organization
+  Location: HLS, Hauser 105
+  Format: In Person
+  Robert Tallarita (Harvard Law School) "The Price of Delaware Corporate Governance Reform" Seminar Website Contact: Ursula Ferraro uferraro@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/seminar-law-economics-organization-45
+
+• 1:30PM - 2:45PM - ECON 3003 Graduate Student Workshop in Econometrics
+  Format: In Person
+  Max Cytrynbaum (Harvard University)
+  Link: https://www.economics.harvard.edu/event/econ-3003-graduate-student-workshop-econometrics-36
+
+• 3:00PM - 4:15PM - Seminar in Economic Development
+  Location: Harvard Hall 202
+  Format: In Person
+  Gabriella Fleischman (Harvard University) "Economic and Psychological Returns to Social Relationships: Alleviating Constraints to Network Formation in Malawi" This seminar meets jointly with MIT Seminar Website Contact: Olivia Kim oskim@fas.harvard.edu...
+  Link: https://www.economics.harvard.edu/event/seminar-economic-development-109
+
+📅 Tuesday, Sep. 16, 2025
+------------------------------------------------------------
+
+• 12:00PM - 1:15PM - ECON 3005: Workshop in Economic Development
+  Format: In Person
+  German David Orbegozo-Rodriguez (Harvard University) Jostin Kitmang (Harvard University) Workshop Website Contact: Olivia Kim oskim@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/econ-3005-workshop-economic-development-1
+
+• 1:30PM - 2:45PM - Michael Chae Seminar on Macroeconomic Policy
+  Format: In Person
+  Greg Mankiw (Harvard University) Seminar Website Contact: Jamina Coleman jaminacoleman@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/michael-chae-seminar-macroeconomic-policy-12
+
+• 1:30PM - 2:45PM - ECON 3012: Graduate Student Workshop in Labor Economics and Public Economics
+  Format: In Person
+  Karthik Srivastava (Harvard University) "Familiar Strangers: Evidence from Referral-based Hiring Experiments in India" Shreya Tandon (Harvard University) "Into the Unknown: Job Exploration Risk and Spousal Labor Supply Coordination in India" Workshop...
+  Link: https://www.economics.harvard.edu/event/econ-3012-graduate-student-workshop-labor-economics-and-public-economics-45
+
+📅 Wednesday, Sep. 17, 2025
+------------------------------------------------------------
+
+• 12:00PM - 1:15PM - ECON 3008: Graduate Student Workshop in International Economics
+  Format: In Person
+  Alex Magnuson (Harvard Business School) "Big Data and International Trade"
+  Link: https://www.economics.harvard.edu/event/econ-3008-graduate-student-workshop-international-economics-13
+
+• 12:00PM - 1:15PM - ECON 3001: Graduate Student Workshop in Behavioral Economics
+  Location: HBS, Baker Hall 102
+  Format: In Person
+  Bnaya Dreyfuss (Harvard University) " Equilibrium Neglect and Political Feasibility" Workshop Website Contact: Jamina Coleman jaminacoleman@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/econ-3001-graduate-student-workshop-behavioral-economics-31
+
+• 12:00PM - 1:15PM - ECON 3013: Graduate Student Workshop in Contracts and Organizations
+  Format: In Person
+  Yifei Wu (Harvard University) "Innovation Meets Incentives: Strategic Misalignment in Revenue-Based Financing" Workshop Website Contact: Ursula Ferraro uferraro@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/econ-3013-graduate-student-workshop-contracts-and-organizations-41
+
+• 3:30PM - 4:50PM - Seminar in Financial Economics
+  Location: HBS, Baker Library 102 | Zoom
+  Format: Hybrid
+  Sylvain Catherine (The Wharton School of the University of Pennsylvania)
+  Link: https://www.economics.harvard.edu/event/seminar-financial-economics-31
+
+• 4:30PM - 5:45PM - Seminar in Environmental Economics
+  Location: Harvard Kennedy School, Land Hall (Belfer Building, Room 400)
+  Format: In Person
+  James Stock (Harvard University) "Policy Options to Achieve U.S. Sustainable Aviation Fuel Targets" Seminar Website Contact: Eliza Rakaseder
+  Link: https://www.economics.harvard.edu/event/seminar-environmental-economics-0
+
+• 4:30PM - 5:45PM - Seminar in Labor Economics and Public Economics
+  Format: In Person
+  Ruru Hoong (Harvard University; Job Market Talk) "Calibrated Coarsening: Designing AI-Assisted Decisions" Seminar Website Contact: Emily Dietzel edietzel@fas.harvard.edu
+  Link: https://www.economics.harvard.edu/event/seminar-labor-economics-and-public-economics-26
+
+📅 Thursday, Sep. 18, 2025
+------------------------------------------------------------
+
+• 4:00PM - 5:00PM - Seminar in Econometrics
+  Format: In Person
+  Stefan Wager (Stanford University)
+  Link: https://www.economics.harvard.edu/event/seminar-econometrics-123
+
+• 4:00PM - 5:20PM - Seminar in Economic Theory
+  Format: In Person
+  Amanda Friedenberg (University of Michigan)"From Anchors to Hierarchies: Identifying Levels of Reasoning in Games" (with Adam Brandenburger and Terri Kneeland)
+  Link: https://www.economics.harvard.edu/event/seminar-economic-theory-130
+
+📅 Friday, Sep. 19, 2025
+------------------------------------------------------------
+
+• 12:00PM - 1:15PM - ECON 3011: Graduate Student Workshop in Financial Economics
+  Location: HBS, Baker Library 102 | Zoom
+  Format: Hybrid
+  Justin Katz (Harvard University)
+  Link: https://www.economics.harvard.edu/event/econ-3011-graduate-student-workshop-financial-economics-0
 
 ======================================================================
 Source: https://www.economics.harvard.edu/calendar
